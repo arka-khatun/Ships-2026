@@ -4,6 +4,9 @@ namespace GA.Ships
 {
 	public partial class PlayerShip : ShipBase, ITarget
 	{
+		private const string FireLeftAction = "FireLeft";
+		private const string FireRightAction = "FireRight";
+		
 		public Vector3 TargetPosition => GlobalPosition;
 		public Inventory Inventory { get; private set; }
 
@@ -47,12 +50,34 @@ namespace GA.Ships
 
 			Velocity = velocity;
 			MoveAndSlide();
+			
+			// Player shooting
+			if (!IsAlive || Cannons == null)
+			{
+				return;
+			}
+
+			if (Input.IsActionJustPressed(FireLeftAction))
+			{
+				Cannons.Fire(CannonSide.Left);
+			}
+
+			if (Input.IsActionJustPressed(FireRightAction))
+			{
+				Cannons.Fire(CannonSide.Right);
+			}
 		}
 
 		public void CollectLoot(TreasureChest.Loot loot)
 		{
 			Inventory.AddLoot(loot);
 			GD.Print(Inventory.ToString());
+		}
+		protected override void OnDied()
+		{
+			Velocity = Vector3.Zero;
+			SetPhysicsProcess(false);
+			GD.Print("Player ship destroyed.");
 		}
 	}
 }
