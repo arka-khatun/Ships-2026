@@ -73,6 +73,19 @@ namespace GA.Ships
 			get;
 			set;
 		}
+		
+		#region Combat
+		/// <summary>
+		/// The side whose cannons the ship is aiming with. Set by AimCannonsAction.
+		/// </summary>
+		public CannonSide AimSide { get; set; } = CannonSide.Right;
+
+		/// <summary>
+		/// How far (in radians) the aimed cannons still point away from the target.
+		/// float.MaxValue when the ship is not aiming.
+		/// </summary>
+		public float AimError { get; set; } = float.MaxValue;
+		#endregion Combat
 
 		public override void _Ready()
 		{
@@ -153,6 +166,18 @@ namespace GA.Ships
 			_pathfindingTimer = 0;
 			CurrentPathfindingDirection = Vector3.Zero;
 			CurrentWaypointIndex = 0;
+		}
+		
+		protected override void OnDied()
+		{
+			// Stop the AI so the ship does nothing on its last frame, then remove it from the game.
+			if (Brain != null)
+			{
+				Brain.SetProcess(false);
+				Brain.SetPhysicsProcess(false);
+			}
+
+			QueueFree();
 		}
 	}
 }
