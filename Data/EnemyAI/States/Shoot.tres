@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AIState" format=3 uid="uid://d0dia5ikgf7ue"]
+
+[ext_resource type="Script" uid="uid://c8wl0t4x2j4cd" path="res://Code/Ship/EnemyAI/AIState.cs" id="1_state"]
+[ext_resource type="Resource" path="res://Data/EnemyAI/States/IDs/ShootID.tres" id="2_id"]
+[ext_resource type="Resource" uid="uid://civ282cokgblx" path="res://Data/EnemyAI/Actions/SetPlayerTargetAction.tres" id="3_target"]
+[ext_resource type="Resource" path="res://Data/EnemyAI/Actions/StopMovingAction.tres" id="4_stop"]
+[ext_resource type="Resource" path="res://Data/EnemyAI/Actions/AimCannonsAction.tres" id="5_aim"]
+[ext_resource type="Resource" path="res://Data/EnemyAI/Actions/FireCannonsAction.tres" id="6_fire"]
+[ext_resource type="Resource" uid="uid://ccmt4rrik5cgy" path="res://Data/EnemyAI/Transitions/ShootToPatrol.tres" id="7_patrol"]
+[ext_resource type="Resource" uid="uid://bot5ojn4xoqmb" path="res://Data/EnemyAI/Transitions/ShootToChase.tres" id="8_chase"]
+
+[resource]
+script = ExtResource("1_state")
+ID = ExtResource("2_id")
+EnterActions = [ExtResource("3_target")]
+RunActions = [ExtResource("4_stop"), ExtResource("5_aim"), ExtResource("6_fire")]
+Transitions = [ExtResource("7_patrol"), ExtResource("8_chase")]

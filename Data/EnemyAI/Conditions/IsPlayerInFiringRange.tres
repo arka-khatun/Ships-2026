@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="IsPlayerInRangeCondition" format=3 uid="uid://d2m7jfxofx10a"]
+
+[ext_resource type="Script" uid="uid://dy654llrarwxc" path="res://Code/Ship/EnemyAI/Conditions/IsPlayerInRangeCondition.cs" id="1_fire"]
+
+[resource]
+script = ExtResource("1_fire")
+_detectionRange = 25.0

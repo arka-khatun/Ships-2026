@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_mlbrv")
-_detectionRange = 35.0
+_detectionRange = 40.0
 _invertDecision = true
 metadata/_custom_type_script = "uid://dy654llrarwxc"

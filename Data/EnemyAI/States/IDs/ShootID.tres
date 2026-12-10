@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="AIStateID" format=3]
+
+[ext_resource type="Script" uid="uid://ea55mph8np41" path="res://Code/Ship/EnemyAI/AIStateID.cs" id="1_shid"]
+
+[resource]
+script = ExtResource("1_shid")
+Description = "ID for Shoot state."

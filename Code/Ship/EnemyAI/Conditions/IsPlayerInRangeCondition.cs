@@ -24,7 +24,7 @@ namespace GA.Ships
 			}
 
 			float distanceSqr = ship.GlobalPosition.DistanceSquaredTo(player.GlobalPosition);
-			bool decision = distanceSqr <= DetectionRangeSqr;
+			bool decision = player.IsAlive && distanceSqr <= DetectionRangeSqr;
 
 			if (InvertDecision)
 			{

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="IsPlayerInRangeCondition" format=3 uid="uid://davuerilv1r4v"]
+
+[ext_resource type="Script" uid="uid://dy654llrarwxc" path="res://Code/Ship/EnemyAI/Conditions/IsPlayerInRangeCondition.cs" id="1_out"]
+
+[resource]
+script = ExtResource("1_out")
+_invertDecision = true

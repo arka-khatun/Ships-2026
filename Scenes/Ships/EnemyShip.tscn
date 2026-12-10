@@ -11,6 +11,11 @@
 [ext_resource type="Resource" uid="uid://d0omr00ixowl5" path="res://Data/EnemyAI/States/Chase.tres" id="7_e6xtg"]
 [ext_resource type="Script" uid="uid://ho260sd1auvl" path="res://Code/Ship/EnemyAI/AIStateSet.cs" id="8_5obky"]
 [ext_resource type="Resource" uid="uid://vsdy5obma0i6" path="res://Data/EnemyAI/States/IDs/PatrolID.tres" id="9_d6dxf"]
+[ext_resource type="Resource" uid="uid://d0dia5ikgf7ue" path="res://Data/EnemyAI/States/Shoot.tres" id="10_w8ckj"]
+[ext_resource type="Script" uid="uid://0rfwd2a7y7er" path="res://Code/Ship/Health/Health.cs" id="12_d6dxf"]
+[ext_resource type="Script" uid="uid://d0uvy6sx3mpak" path="res://Code/Ship/Health/HealthBar.cs" id="13_cft70"]
+[ext_resource type="Script" uid="uid://b5w7e2dx40hus" path="res://Code/Ship/Combat/ShipCannons.cs" id="13_huokx"]
+[ext_resource type="PackedScene" uid="uid://tkhb0ed2xiu0" path="res://Scenes/Cannonball.tscn" id="14_psyiv"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_34l84"]
 radius = 2.1430664
@@ -18,7 +23,7 @@ height = 7.6814575
 
 [sub_resource type="Resource" id="Resource_tajgw"]
 script = ExtResource("8_5obky")
-States = [ExtResource("6_kvqdo"), ExtResource("7_e6xtg")]
+States = [ExtResource("6_kvqdo"), ExtResource("7_e6xtg"), ExtResource("10_w8ckj")]
 metadata/_custom_type_script = "uid://ho260sd1auvl"
 
 [node name="SmallPirateShip" unique_id=1141487921 instance=ExtResource("1_34l84")]
@@ -26,7 +31,7 @@ script = ExtResource("2_elvtu")
 _pathPostprocessors = Array[Resource]([ExtResource("3_e6xtg")])
 _shipData = ExtResource("3_fwmpb")
 
-[node name="ship-pirate-small" parent="." index="0" unique_id=1080368293]
+[node name="ship-pirate-small" parent="." index="0" unique_id=922678567]
 script = ExtResource("2_sypwe")
 _floatAmplitude = 0.25
 _rollFrequency = 0.5
@@ -47,3 +52,24 @@ debug_color = Color(0.8276356, 0.0015378738, 0.9516199, 0.41960785)
 script = ExtResource("4_diwfk")
 _states = SubResource("Resource_tajgw")
 _initialStateID = ExtResource("9_d6dxf")
+
+[node name="ShipCannons" type="Node3D" parent="." index="3" unique_id=484526011 node_paths=PackedStringArray("_leftCannon", "_rightCannon")]
+script = ExtResource("13_huokx")
+_cannonballScene = ExtResource("14_psyiv")
+_leftCannon = NodePath("LeftCannon")
+_rightCannon = NodePath("RightCannon")
+_poolCapacity = 6
+_reloadTime = 1.5
+
+[node name="LeftCannon" type="Marker3D" parent="ShipCannons" index="0" unique_id=918021570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.128129, 2.5890968, -0.57788706)
+
+[node name="RightCannon" type="Marker3D" parent="ShipCannons" index="1" unique_id=233526625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.128397, 2.6590285, -0.53420174)
+
+[node name="Health" type="Node" parent="." index="4" unique_id=1514200387]
+script = ExtResource("12_d6dxf")
+
+[node name="HealthBar" type="Node3D" parent="." index="5" unique_id=853275277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.485423, 0)
+script = ExtResource("13_cft70")

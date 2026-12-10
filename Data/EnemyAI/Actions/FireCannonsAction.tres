@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="FireCannonsAction" format=3]
+
+[ext_resource type="Script" path="res://Code/Ship/EnemyAI/Actions/FireCannonsAction.cs" id="1_act"]
+
+[resource]
+script = ExtResource("1_act")
+_aimTolerance = 0.08726646259971647
